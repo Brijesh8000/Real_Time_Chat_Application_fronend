@@ -227,7 +227,7 @@ Install the following tools:
 Replace the placeholder with the actual frontend repository URL:
 
 ```bash
-git clone <YOUR_FRONTEND_REPOSITORY_URL>
+git clone <https://github.com/Brijesh8000/Real_Time_Chat_Application_fronend>
 ```
 
 ### 2. Open the Project Directory
