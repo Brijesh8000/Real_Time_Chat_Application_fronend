@@ -90,9 +90,9 @@ The frontend and backend must use matching endpoint paths and message payload fo
 +-----------------------------+
 |       React Frontend        |
 |                             |
-|  Pages / Components         |
+|  React UI Components        |
 |  React Router               |
-|  REST API Client            |
+|  REST API Integration       |
 |  STOMP / SockJS Client      |
 +--------------+--------------+
                |
@@ -114,28 +114,100 @@ The frontend and backend must use matching endpoint paths and message payload fo
 
 ## Project Structure
 
-The exact component and page names can vary as the application evolves. A typical Vite project layout looks like this:
+The frontend source code is organized into reusable UI components, route-level pages, API/WebSocket services, and global styles. Each component and page has its own JSX file and CSS stylesheet.
 
 ```text
-Real_Time_Chat_Application_fronend/
-├── public/
-├── src/
-│   ├── assets/          # Images and other static assets
-│   ├── components/      # Reusable UI components
-│   ├── pages/           # Application pages / route views
-│   ├── services/        # REST API and WebSocket setup (if separated)
-│   ├── App.jsx          # Main application and routes
-│   ├── main.jsx         # React entry point
-│   └── index.css        # Global styles
-├── .env.example         # Example environment configuration
-├── .gitignore
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
+src/
+├── components/
+│   ├── AlertMessage/
+│   │   ├── AlertMessage.jsx
+│   │   └── AlertMessage.css
+│   │
+│   ├── Button/
+│   │   ├── Button.jsx
+│   │   └── Button.css
+│   │
+│   ├── ChatInput/
+│   │   ├── ChatInput.jsx
+│   │   └── ChatInput.css
+│   │
+│   ├── ConnectionStatus/
+│   │   ├── ConnectionStatus.jsx
+│   │   └── ConnectionStatus.css
+│   │
+│   ├── FormInput/
+│   │   ├── FormInput.jsx
+│   │   └── FormInput.css
+│   │
+│   ├── MessageBubble/
+│   │   ├── MessageBubble.jsx
+│   │   └── MessageBubble.css
+│   │
+│   ├── MessageList/
+│   │   ├── MessageList.jsx
+│   │   └── MessageList.css
+│   │
+│   └── Navbar/
+│       ├── Navbar.jsx
+│       └── Navbar.css
+│
+├── pages/
+│   ├── Home/
+│   │   ├── Home.jsx
+│   │   └── Home.css
+│   │
+│   ├── CreateRoom/
+│   │   ├── CreateRoom.jsx
+│   │   └── CreateRoom.css
+│   │
+│   ├── JoinRoom/
+│   │   ├── JoinRoom.jsx
+│   │   └── JoinRoom.css
+│   │
+│   ├── ChatPage/
+│   │   ├── ChatPage.jsx
+│   │   └── ChatPage.css
+│   │
+│   └── RoomNotFound/
+│       ├── RoomNotFound.jsx
+│       └── RoomNotFound.css
+│
+├── services/
+│   ├── roomService.js
+│   └── websocketService.js
+│
+├── styles/
+│   └── global.css
+│
+├── App.jsx
+└── main.jsx
 ```
 
-Update this tree to match the actual files in your repository before publishing if your project uses a different structure.
+### Directory Overview
+
+| Directory / File | Responsibility |
+|---|---|
+| `components/` | Reusable interface components shared across pages. |
+| `components/AlertMessage/` | Displays application alerts and feedback messages. |
+| `components/Button/` | Provides a reusable button with shared styling. |
+| `components/ChatInput/` | Handles composing and submitting chat messages. |
+| `components/ConnectionStatus/` | Displays the WebSocket connection state. |
+| `components/FormInput/` | Provides reusable form input fields. |
+| `components/MessageBubble/` | Renders an individual chat message. |
+| `components/MessageList/` | Displays a list of chat messages. |
+| `components/Navbar/` | Provides the application's navigation interface. |
+| `pages/` | Contains the main route-level screens. |
+| `pages/Home/` | Home or landing page. |
+| `pages/CreateRoom/` | Screen for creating a chat room. |
+| `pages/JoinRoom/` | Screen for joining an existing chat room. |
+| `pages/ChatPage/` | Main chat screen for a room conversation. |
+| `pages/RoomNotFound/` | Screen displayed when a requested room cannot be found. |
+| `services/roomService.js` | Encapsulates room-related REST API operations. |
+| `services/websocketService.js` | Encapsulates WebSocket/STOMP connection and messaging logic. |
+| `styles/global.css` | Contains global application styles. |
+| `App.jsx` | Defines the main application component and route composition. |
+| `main.jsx` | Frontend entry point that mounts the React application. |
+
 
 ## Getting Started
 
@@ -155,7 +227,7 @@ Install the following tools:
 Replace the placeholder with the actual frontend repository URL:
 
 ```bash
-git clone <https://github.com/Brijesh8000/Real_Time_Chat_Application_fronend>
+git clone <YOUR_FRONTEND_REPOSITORY_URL>
 ```
 
 ### 2. Open the Project Directory
